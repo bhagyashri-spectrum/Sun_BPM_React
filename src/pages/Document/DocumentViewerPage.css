@@ -1,0 +1,65 @@
+/* src/Documents/DocumentViewerPage.css */
+
+.document-viewer {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: #ffffff;
+}
+
+.document-appbar {
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    background-color: #1976d2;
+    color: #ffffff;
+    border-bottom: 1px solid #dddddd;
+    box-sizing: border-box;
+}
+
+.document-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.download-btn {
+    border: none;
+    background: transparent;
+    color: #ffffff;
+    font-size: 22px;
+    cursor: pointer;
+    padding: 6px;
+    transition: opacity 0.2s ease;
+}
+
+.download-btn:hover {
+    opacity: 0.8;
+}
+
+.image-container {
+    flex: 1;
+    overflow: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.document-image {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.image-error {
+    font-size: 16px;
+    color: #666666;
+    text-align: center;
+}

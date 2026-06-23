@@ -1,0 +1,126 @@
+/* ==========================================================================
+   HIGH-DENSITY COMPACT FORM PAGE STYLES — Sun BPM React (UPGRADED)
+   ========================================================================== */
+
+/* .subprocess-page {
+  min-height: 100vh;
+  background-color: var(--bg-primary);
+  padding: 14px 20px;
+  color: var(--text-primary);
+  transition: background var(--transition-slow), color var(--transition-slow);
+} */
+
+.subprocess-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ==========================================================================
+   HEADER ACTIONS & BREADCRUMBS
+   ========================================================================== */
+
+.form-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 4px 0 10px 0;
+}
+
+.form-header h1 {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin: 0;
+  letter-spacing: -0.3px;
+}
+
+/* Dense Auto-Fitting Grid Framework */
+.section-body {
+  padding: 16px;
+  display: grid;
+  /* Auto-fill balances items across the layout without leaving huge voids */
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px 18px;
+  background-color: var(--surface);
+  align-items: start;
+  /* Prevents textareas from forcing adjacent row fields to stretch */
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN ADAPTATIONS
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .subprocess-page {
+    padding: 12px 14px;
+  }
+}
+
+@media (max-width: 540px) {
+  .section-body {
+    grid-template-columns: 1fr;
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .sp-label {
+    height: auto;
+    -webkit-line-clamp: unset;
+  }
+
+  .submit-btn {
+    width: 100%;
+    padding: 10px;
+  }
+}
+
+.file-upload-container {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: relative;
+}
+
+.input-loading {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.ai-status-loader {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background-color: rgba(2, 132, 199, 0.06);
+  /* Very subtle sky blue tracking container tint */
+  width: max-content;
+}
+
+.ai-status-loader .loader-text {
+  color: #0284c7;
+  /* Modern dashboard processing blue color variable */
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.spinner-mini {
+  width: 14px;
+  height: 14px;
+  border: 2px solid #e0f2fe;
+  border-top-color: #0284c7;
+  border-radius: 50%;
+  animation: spinMini 0.7s linear infinite;
+}
+
+@keyframes spinMini {
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -1,0 +1,102 @@
+/* ==========================================================================
+   HIGH-DENSITY COMPACT EDIT RECORD PAGE STYLES — Sun BPM React (UPGRADED)
+   ========================================================================== */
+
+.erp-page {
+  min-height: 100vh;
+  background-color: var(--bg-primary);
+  padding: 14px 20px;
+  color: var(--text-primary);
+  transition: background var(--transition-slow), color var(--transition-slow);
+}
+
+/* ==========================================================================
+   HEADER ACTIONS & BREADCRUMBS
+   ========================================================================== */
+
+.erp-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 1200px;
+  margin: 4px auto 14px auto;
+}
+
+.erp-title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin: 0;
+  line-height: 1.2;
+  letter-spacing: -0.3px;
+}
+
+.erp-subtitle {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-top: 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ==========================================================================
+   FORM CONTAINER CARD
+   ========================================================================== */
+
+.erp-form-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  max-width: 1200px;
+  margin: 0 auto;
+  overflow: hidden;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.erp-form-card:hover {
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-md);
+}
+
+/* Auto-Fitting Grid: Standardizes spacing across both views */
+.erp-grid {
+  padding: 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px 18px;
+  background-color: var(--surface);
+  align-items: start; /* Prevents textareas from breaking horizontal alignments */
+}
+
+/* ==========================================================================
+   FOOTER CONTAINER BLOCK
+   ========================================================================== */
+
+.erp-footer {
+  padding: 12px 18px;
+  border-top: 1px solid var(--border);
+  background-color: var(--surface-elevated);
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN ADAPTATIONS
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .erp-page {
+    padding: 12px 14px;
+  }
+}
+
+@media (max-width: 540px) {
+  .erp-grid {
+    grid-template-columns: 1fr;
+    padding: 12px;
+    gap: 12px;
+  }
+}

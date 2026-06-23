@@ -1,0 +1,145 @@
+/* ==========================================================================
+   THEME STYLES — DESIGN TOKENS
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Sora:wght@400;500;600;700;800&display=swap');
+
+:root {
+  /* Brand Accents */
+  --accent: #FF9800;
+  --accent-hover: #e68900;
+  --accent-light: rgba(255, 152, 0, 0.12);
+  --accent-glow: rgba(255, 152, 0, 0.3);
+
+  /* Semantic UI Colors - Light Mode */
+  --bg-primary: #F8F9FA;
+  --bg-primary-rgb: 248, 249, 250;
+  --bg-secondary: #EDEFF2;
+  --surface: #FFFFFF;
+  --surface-rgb: 255, 255, 255;
+  --surface-elevated: #FFFFFF;
+  --border: #E2E8F0;
+  --border-hover: #CBD5E1;
+  --text-primary: #1A202C;
+  --text-secondary: #4A5568;
+  --text-muted: #A0AEC0;
+
+  /* Feedback Colors */
+  --success: #10B981;
+  --success-light: rgba(16, 185, 129, 0.1);
+  --warning: #F59E0B;
+  --warning-light: rgba(245, 158, 11, 0.1);
+  --danger: #EF4444;
+  --danger-light: rgba(239, 68, 68, 0.1);
+  --danger-hover: #DC2626;
+  --danger-border: rgba(239, 68, 68, 0.25);
+  --danger-text: #EF4444;
+  --danger-text-hover: #DC2626;
+  --info: #3B82F6;
+  --info-light: rgba(59, 130, 246, 0.1);
+
+  /* Glass / Overlay Morphisms */
+  --overlay-bg: rgba(255, 255, 255, 0.75);
+  --overlay-blur: 6px;
+
+  /* Sidebar Tokens - Light Mode Base (Adapts to Dark) */
+  --sidebar-bg: #111827;
+  --sidebar-border: rgba(255, 255, 255, 0.06);
+  --sidebar-text: rgba(255, 255, 255, 0.65);
+  --sidebar-text-hover: #FFFFFF;
+  --sidebar-text-muted: rgba(255, 255, 255, 0.45);
+  --sidebar-item-hover: rgba(255, 152, 0, 0.10);
+  --sidebar-item-active: rgba(255, 152, 0, 0.18);
+  --sidebar-active-text: #FFB300;
+  --sidebar-logo-text: #FFFFFF;
+
+  /* Topbar Tokens */
+  --topbar-bg: #FFFFFF;
+  --topbar-border: #E5E7EB;
+  --topbar-text: #111827;
+  --topbar-btn-border: #E5E7EB;
+  --topbar-btn-hover-bg: #F3F4F6;
+  --topbar-btn-hover-border: #D1D5DB;
+  --topbar-btn-color: #374151;
+  --topbar-action-btn-color: #6B7280;
+
+  /* Typography Tokens */
+  --font-body: 'DM Sans', sans-serif;
+  --font-display: 'Sora', sans-serif;
+  --font-mono: SFMono-Regular, Consolas, Liberation Mono, Menlo, monospace;
+  --font-size-xs: 11px;
+  --font-size-sm: 12px;
+  --font-size-md: 13px;
+  --font-size-default: 15px;
+  --font-size-lg: 16px;
+  --font-size-xl: 18px;
+  --font-size-2xl: 20px;
+  --font-size-3xl: 26px;
+
+  /* Border Radius Tokens */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+
+  /* Shadow Tokens */
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08), 0 2px 6px rgba(0,0,0,0.04);
+  --shadow-lg: 0 10px 30px rgba(0,0,0,0.1), 0 4px 12px rgba(0,0,0,0.05);
+
+  /* Spacing Tokens */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 12px;
+  --spacing-lg: 16px;
+  --spacing-xl: 20px;
+  --spacing-2xl: 24px;
+  --spacing-3xl: 28px;
+  --spacing-4xl: 32px;
+  --spacing-5xl: 36px;
+
+  /* General Dimensions */
+  --sidebar-width-open: 220px;
+  --sidebar-width-closed: 80px;
+
+  /* Transitions */
+  --transition: 0.2s ease;
+  --transition-slow: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme="dark"] {
+  /* Semantic UI Colors - Dark Mode */
+  --bg-primary: #111318;
+  --bg-primary-rgb: 17, 19, 24;
+  --bg-secondary: #1A1D24;
+  --surface: #1E2128;
+  --surface-rgb: 30, 33, 40;
+  --surface-elevated: #252930;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(255, 255, 255, 0.15);
+  --text-primary: #F0F2F5;
+  --text-secondary: #9BA3AF;
+  --text-muted: #5A6270;
+
+  /* Shadows - Dark Mode */
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.4);
+  --shadow-lg: 0 10px 30px rgba(0,0,0,0.5);
+
+  /* Topbar Tokens - Dark Mode */
+  --topbar-bg: #1E2128;
+  --topbar-border: rgba(255, 255, 255, 0.08);
+  --topbar-text: #F0F2F5;
+  --topbar-btn-border: rgba(255, 255, 255, 0.08);
+  --topbar-btn-hover-bg: #252930;
+  --topbar-btn-hover-border: rgba(255, 255, 255, 0.15);
+  --topbar-btn-color: #F0F2F5;
+  --topbar-action-btn-color: #9BA3AF;
+
+  /* Sidebar Tokens - Dark Mode (Adapts custom shades if required) */
+  --sidebar-bg: #0B0D12;
+  --sidebar-border: rgba(255, 255, 255, 0.04);
+
+  /* Glass / Overlay Morphisms - Dark Mode */
+  --overlay-bg: rgba(17, 19, 24, 0.75);
+}

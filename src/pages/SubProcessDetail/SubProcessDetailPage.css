@@ -1,0 +1,676 @@
+/* src/pages/SubProcessDetailPage/SubProcessDetailPage.css */
+
+/* =========================================================
+   SUB PROCESS DETAIL PAGE - WITH GRID LAYOUT
+   ========================================================= */
+
+/* =========================================================
+   PAGE CONTAINER
+   ========================================================= */
+.spd-page {
+  min-height: 100vh;
+  background: var(--bg-primary);
+  display: flex;
+  flex-direction: column;
+  color: var(--text-primary);
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 16px;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+.spd-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 20px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  flex-shrink: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.erp-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.erp-back-btn:hover {
+  background: var(--bg-secondary);
+  border-color: var(--border-hover);
+}
+
+.erp-back-btn:active {
+  transform: scale(0.96);
+}
+
+.spd-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+  letter-spacing: -0.3px;
+}
+
+/* =========================================================
+   SCROLL CONTENT AREA
+   ========================================================= */
+.spd-scroll {
+  width: 100%;
+  padding: 16px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-sizing: border-box;
+  overflow-x: hidden;
+  flex: 1;
+}
+
+/* =========================================================
+   CARDS
+   ========================================================= */
+.spd-card {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: 16px 18px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: hidden;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.spd-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+/* =========================================================
+   GRID HEADER - Title with Add Button
+   ========================================================= */
+.spd-grid-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0 10px 0;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.spd-grid-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+  letter-spacing: 0.2px;
+}
+
+.spd-add-record-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: var(--info, #3b82f6);
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.spd-add-record-btn:hover:not(:disabled) {
+  background: #2563eb;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+}
+
+.spd-add-record-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.spd-add-record-btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+/* =========================================================
+   SUB PROCESS FORM WIDGET - GRID LAYOUT (3-4 columns)
+   ========================================================= */
+.spf-wrapper {
+  padding: 8px 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.spf-heading {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 14px 0;
+  letter-spacing: 0.2px;
+}
+
+/* 🔥 CRITICAL: Grid layout for fields - 3-4 columns */
+.spf-fields-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 10px 18px;
+  width: 100%;
+  box-sizing: border-box;
+  align-items: start;
+}
+
+/* Textarea takes full width */
+.spf-field-group.textarea-full {
+  grid-column: 1 / -1;
+}
+
+.spf-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.spf-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.spf-input {
+  width: 100%;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-primary);
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-sizing: border-box;
+  cursor: default;
+  transition: border-color 0.2s ease;
+  min-height: 36px;
+  line-height: 1;
+}
+
+/* 🔥 Textarea specific styles - auto height with max */
+textarea.spf-input {
+  min-height: 60px;
+  max-height: 200px;
+  resize: vertical;
+  padding: 8px 12px;
+  font-family: inherit;
+  line-height: 1.6;
+  overflow-y: auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+textarea.spf-input::-webkit-scrollbar {
+  width: 4px;
+}
+
+textarea.spf-input::-webkit-scrollbar-thumb {
+  background-color: var(--border);
+  border-radius: 4px;
+}
+
+.spf-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-light);
+}
+
+.spf-input:hover {
+  border-color: var(--border-hover);
+}
+
+/* Empty value styling */
+.spf-input-empty {
+  color: var(--text-muted) !important;
+  font-style: italic;
+}
+
+/* =========================================================
+   ACTION BUTTONS
+   ========================================================= */
+.spd-action-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+.spd-btn {
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.spd-btn:hover {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+.spd-btn.danger {
+  border-color: var(--danger-border);
+  color: var(--danger-text);
+  background: var(--danger-light);
+}
+
+.spd-btn.danger:hover {
+  background: #fee2e2;
+  color: var(--danger-text-hover);
+}
+
+/* =========================================================
+   DOCUMENTS
+   ========================================================= */
+.spd-doc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.spd-doc-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 14px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  transition: background 0.2s ease;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.spd-doc-row:hover {
+  background: var(--bg-primary);
+}
+
+.spd-doc-row button {
+  padding: 4px 12px;
+  background: transparent;
+  color: var(--info, #3b82f6);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.spd-doc-row button:hover {
+  background: var(--accent-light);
+  border-color: var(--accent);
+}
+
+/* =========================================================
+   LOADER & EMPTY STATE
+   ========================================================= */
+.spd-loader-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+}
+
+.spd-loader {
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spd-empty {
+  padding: 30px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 14px;
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+}
+
+.spd-error {
+  padding: 12px 16px;
+  background: var(--danger-light);
+  color: var(--danger);
+  border: 1px solid var(--danger-border);
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+/* =========================================================
+   RESPONSIVE - Adjust columns based on screen size
+   ========================================================= */
+
+/* Large screens - 4 columns */
+@media (min-width: 1200px) {
+  .spf-fields-container {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Medium screens - 3 columns */
+@media (min-width: 992px) and (max-width: 1199px) {
+  .spf-fields-container {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Tablets - 2 columns */
+@media (min-width: 600px) and (max-width: 991px) {
+  .spf-fields-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile - 1 column */
+@media (max-width: 599px) {
+  .spf-fields-container {
+    grid-template-columns: 1fr;
+  }
+  
+  .spf-field-group.textarea-full {
+    grid-column: 1;
+  }
+}
+
+/* =========================================================
+   RESPONSIVE - General
+   ========================================================= */
+@media (max-width: 768px) {
+  .spd-page {
+    padding: 0 8px;
+  }
+  
+  .spd-scroll {
+    padding: 10px 0;
+    gap: 12px;
+  }
+  
+  .spd-card {
+    padding: 12px 14px;
+  }
+  
+  .spd-header {
+    padding: 10px 14px;
+    flex-wrap: wrap;
+  }
+  
+  .spd-title {
+    font-size: 16px;
+  }
+  
+  .erp-back-btn {
+    padding: 4px 10px;
+    font-size: 12px;
+  }
+  
+  .spd-grid-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  
+  .spd-add-record-btn {
+    justify-content: center;
+    width: 100%;
+  }
+  
+  .spd-action-wrap {
+    justify-content: flex-start;
+  }
+  
+  .spd-doc-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .spd-doc-row div {
+    display: flex;
+    gap: 6px;
+  }
+  
+  .spd-doc-row button {
+    flex: 1;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .spd-page {
+    padding: 0 4px;
+  }
+  
+  .spd-scroll {
+    padding: 6px 0;
+    gap: 10px;
+  }
+  
+  .spd-card {
+    padding: 8px 10px;
+  }
+  
+  .spd-header {
+    padding: 6px 10px;
+    gap: 8px;
+  }
+  
+  .spd-title {
+    font-size: 14px;
+  }
+  
+  .spd-grid-title {
+    font-size: 14px;
+  }
+  
+  .spd-add-record-btn {
+    font-size: 12px;
+    padding: 4px 10px;
+  }
+  
+  .spf-heading {
+    font-size: 15px;
+  }
+  
+  .spf-input {
+    font-size: 12px;
+    padding: 6px 10px;
+    min-height: 32px;
+  }
+  
+  textarea.spf-input {
+    min-height: 50px;
+    max-height: 150px;
+  }
+}
+
+/* =========================================================
+   DARK MODE
+   ========================================================= */
+[data-theme="dark"] .spd-card {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+[data-theme="dark"] .spd-card:hover {
+  border-color: var(--border-hover);
+}
+
+[data-theme="dark"] .spd-header {
+  background: var(--surface);
+  border-bottom-color: var(--border);
+}
+
+[data-theme="dark"] .spd-title {
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .erp-back-btn {
+  color: var(--text-secondary);
+  border-color: var(--border);
+}
+
+[data-theme="dark"] .erp-back-btn:hover {
+  background: var(--bg-secondary);
+  border-color: var(--border-hover);
+}
+
+[data-theme="dark"] .spd-grid-title {
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .spd-add-record-btn {
+  background: var(--info, #3b82f6);
+}
+
+[data-theme="dark"] .spd-add-record-btn:hover:not(:disabled) {
+  background: #2563eb;
+}
+
+[data-theme="dark"] .spf-label {
+  color: var(--text-secondary);
+}
+
+[data-theme="dark"] .spf-input {
+  color: var(--text-primary);
+  background-color: var(--bg-secondary);
+  border-color: var(--border);
+}
+
+[data-theme="dark"] .spf-input:hover {
+  border-color: var(--border-hover);
+}
+
+[data-theme="dark"] .spf-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-light);
+}
+
+[data-theme="dark"] .spf-input-empty {
+  color: var(--text-muted) !important;
+}
+
+[data-theme="dark"] .spd-doc-row {
+  background: var(--bg-secondary);
+  border-color: var(--border);
+}
+
+[data-theme="dark"] .spd-doc-row:hover {
+  background: var(--bg-primary);
+}
+
+[data-theme="dark"] .spd-doc-row button {
+  color: var(--info, #60a5fa);
+  border-color: var(--border);
+}
+
+[data-theme="dark"] .spd-doc-row button:hover {
+  background: var(--accent-light);
+  border-color: var(--accent);
+}
+
+[data-theme="dark"] .spd-empty {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text-muted);
+}
+
+[data-theme="dark"] .spd-error {
+  background: var(--danger-light);
+  color: var(--danger);
+  border-color: var(--danger-border);
+}
+
+[data-theme="dark"] .spd-loader {
+  border-color: var(--border);
+  border-top-color: var(--accent);
+}
+
+[data-theme="dark"] .spd-btn {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text-secondary);
+}
+
+[data-theme="dark"] .spd-btn:hover {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .spd-btn.danger {
+  border-color: var(--danger-border);
+  color: var(--danger-text);
+  background: var(--danger-light);
+}
+
+[data-theme="dark"] .spd-btn.danger:hover {
+  background: rgba(239, 68, 68, 0.2);
+  color: var(--danger-text-hover);
+}
+
+[data-theme="dark"] textarea.spf-input::-webkit-scrollbar-thumb {
+  background-color: var(--border);
+}
+
+/* =========================================================
+   UTILITY
+   ========================================================= */
+.text-center {
+  text-align: center !important;
+}

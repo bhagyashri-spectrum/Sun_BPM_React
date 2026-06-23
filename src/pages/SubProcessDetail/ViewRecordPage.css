@@ -1,0 +1,402 @@
+/* src/pages/ViewRecordPage/ViewRecordPage.css */
+
+/* =========================================================
+   VIEW RECORD PAGE - MINIMAL READONLY STYLE
+   ========================================================= */
+
+/* =========================================================
+   PAGE CONTAINER
+   ========================================================= */
+.vrp-page {
+  min-height: 100vh;
+  background: var(--bg-primary, #f8fafc);
+  padding: 16px 20px;
+  color: var(--text-primary, #111827);
+}
+
+/* =========================================================
+   LOADING
+   ========================================================= */
+.vrp-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  gap: 12px;
+  color: var(--text-muted, #9ca3af);
+}
+
+.vrp-spinner {
+  width: 32px;
+  height: 32px;
+  border: 2.5px solid var(--border, #e5e7eb);
+  border-top-color: var(--accent, #f59e0b);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+.vrp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  background: var(--surface, #ffffff);
+  border-radius: 8px;
+  border: 1px solid var(--border, #e5e7eb);
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+  gap: 8px;
+  box-shadow: var(--shadow-sm, 0 1px 2px rgba(0,0,0,0.04));
+}
+
+.vrp-header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  background: transparent;
+  color: var(--text-secondary, #6b7280);
+  border: 1px solid var(--border, #e5e7eb);
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.back-btn:hover {
+  background: var(--bg-secondary, #f3f4f6);
+  border-color: var(--border-hover, #d1d5db);
+}
+
+.vrp-header-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.vrp-header-title h1 {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text-primary, #111827);
+  margin: 0;
+  letter-spacing: -0.3px;
+}
+
+.vrp-header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.vrp-record-id-badge {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--accent, #f59e0b);
+  background: var(--accent-light, rgba(245, 158, 11, 0.1));
+  padding: 2px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--accent-glow, rgba(245, 158, 11, 0.2));
+}
+
+/* =========================================================
+   CONTENT
+   ========================================================= */
+.vrp-content {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.vrp-card {
+  background: var(--surface, #ffffff);
+  border-radius: 8px;
+  border: 1px solid var(--border, #e5e7eb);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm, 0 1px 2px rgba(0,0,0,0.04));
+}
+
+.vrp-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  background: var(--bg-secondary, #f8fafc);
+  border-bottom: 1px solid var(--border, #e5e7eb);
+}
+
+.vrp-card-header h2 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary, #111827);
+  margin: 0;
+}
+
+.vrp-record-count {
+  font-size: 11px;
+  color: var(--text-muted, #6b7280);
+  background: var(--surface, #ffffff);
+  padding: 1px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border, #e5e7eb);
+}
+
+/* =========================================================
+   FIELDS GRID - CLEAN READONLY LAYOUT
+   ========================================================= */
+.vrp-fields-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 0;
+  padding: 0;
+}
+
+.vrp-field-item {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border-light, #f3f4f6);
+  border-right: 1px solid var(--border-light, #f3f4f6);
+  transition: background 0.15s ease;
+  min-height: 56px;
+}
+
+.vrp-field-item:nth-child(2n) {
+  border-right: none;
+}
+
+.vrp-field-item:hover {
+  background: var(--bg-secondary, #fafafa);
+}
+
+.vrp-field-item.long-text {
+  grid-column: 1 / -1;
+}
+
+.vrp-field-label {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-muted, #6b7280);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  margin-bottom: 2px;
+}
+
+.vrp-field-value {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary, #111827);
+  word-break: break-word;
+  line-height: 1.5;
+  padding: 2px 0;
+}
+
+.vrp-field-value:empty::before {
+  content: "—";
+  color: var(--text-muted, #d1d5db);
+}
+
+/* =========================================================
+   EMPTY STATE
+   ========================================================= */
+.vrp-empty {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  color: var(--text-muted, #9ca3af);
+  gap: 6px;
+}
+
+.vrp-empty svg {
+  color: var(--border, #d1d5db);
+}
+
+.vrp-empty p {
+  margin: 0;
+  font-size: 13px;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 1024px) {
+  .vrp-fields-grid {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .vrp-page {
+    padding: 10px 12px;
+  }
+
+  .vrp-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 10px 14px;
+  }
+
+  .vrp-header-left {
+    flex-wrap: wrap;
+  }
+
+  .vrp-header-right {
+    flex-wrap: wrap;
+  }
+
+  .vrp-fields-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .vrp-field-item {
+    border-right: none;
+    padding: 8px 14px;
+    min-height: 48px;
+  }
+
+  .vrp-field-item:nth-child(2n) {
+    border-right: none;
+  }
+
+  .vrp-header-title h1 {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .vrp-page {
+    padding: 6px 8px;
+  }
+
+  .vrp-header {
+    padding: 8px 10px;
+  }
+
+  .vrp-header-title h1 {
+    font-size: 14px;
+  }
+
+  .back-btn {
+    font-size: 12px;
+    padding: 3px 8px;
+  }
+
+  .vrp-field-item {
+    padding: 6px 10px;
+    min-height: 40px;
+  }
+
+  .vrp-field-label {
+    font-size: 9px;
+  }
+
+  .vrp-field-value {
+    font-size: 12px;
+  }
+
+  .vrp-record-id-badge {
+    font-size: 10px;
+    padding: 1px 8px;
+  }
+}
+
+/* =========================================================
+   DARK MODE
+   ========================================================= */
+@media (prefers-color-scheme: dark) {
+  .vrp-page {
+    background: var(--bg-primary, #0f172a);
+  }
+
+  .vrp-header {
+    background: var(--surface, #1e293b);
+    border-color: var(--border, #334155);
+  }
+
+  .vrp-header-title h1 {
+    color: var(--text-primary, #f1f5f9);
+  }
+
+  .back-btn {
+    color: var(--text-secondary, #94a3b8);
+    border-color: var(--border, #334155);
+  }
+
+  .back-btn:hover {
+    background: var(--bg-secondary, #1e293b);
+    border-color: var(--border-hover, #475569);
+  }
+
+  .vrp-record-id-badge {
+    color: var(--accent, #fbbf24);
+    background: var(--accent-light, rgba(251, 191, 36, 0.1));
+    border-color: rgba(251, 191, 36, 0.2);
+  }
+
+  .vrp-card {
+    background: var(--surface, #1e293b);
+    border-color: var(--border, #334155);
+  }
+
+  .vrp-card-header {
+    background: var(--bg-secondary, #0f172a);
+    border-bottom-color: var(--border, #334155);
+  }
+
+  .vrp-card-header h2 {
+    color: var(--text-primary, #f1f5f9);
+  }
+
+  .vrp-record-count {
+    color: var(--text-muted, #94a3b8);
+    background: var(--surface, #1e293b);
+    border-color: var(--border, #334155);
+  }
+
+  .vrp-field-item {
+    border-color: var(--border-light, #1e293b);
+  }
+
+  .vrp-field-item:hover {
+    background: var(--bg-secondary, #0f172a);
+  }
+
+  .vrp-field-label {
+    color: var(--text-muted, #94a3b8);
+  }
+
+  .vrp-field-value {
+    color: var(--text-primary, #f1f5f9);
+  }
+
+  .vrp-field-value:empty::before {
+    color: var(--text-muted, #475569);
+  }
+
+  .vrp-empty svg {
+    color: var(--border, #334155);
+  }
+
+  .vrp-empty p {
+    color: var(--text-muted, #64748b);
+  }
+}
